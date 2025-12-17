@@ -1,4 +1,40 @@
-// グローバル変数と初期データ定義
+// 注意: GitHubにプッシュするときは、この firebaseConfig にキー情報を含めない
+const firebaseConfig = {
+  // 提出時は、Firebase Consoleで取得した実際のキー情報を含めずに、ダミーの値を設定
+  apiKey: "YOUR_API_KEY_HERE_FOR_SUBMISSION",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  // 必要なその他の設定をここに追記
+};
+
+let firebaseApp;
+let auth; // 認証サービスへの参照
+
+// Firebaseを初期化する関数
+function initializeFirebase() {
+  // index.htmlでSDKが読み込まれていることを確認
+  if (typeof firebase !== "undefined") {
+    try {
+      // ローカルで開発するときは、有効なキーを設定して初期化する
+      firebaseApp = firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      console.log("Firebase initialized successfully for local testing.");
+
+
+    } catch (error) {
+      // キーがない、または不正な場合の想定されるエラー
+      console.warn(
+        "Firebase initialization failed (Expected if API key is missing for submission):",
+        error.message
+      );
+    }
+  } else {
+    console.warn("Firebase SDK not loaded in index.html.");
+  }
+}
+
+
+// 初期データ定義
 let map;
 let infoWindow;
 let currentMarkers = [];
@@ -237,6 +273,9 @@ function initMap() {
   selectCourse(currentCourse); // 初期のコースを地図に表示
   setupNavigation(); // フッターのビュー切り替えを設定
   setupCourseSelector(); // コースセレクター（プルダウン）のイベントを設定
+
+  // Firebaseの初期化
+  initializeFirebase();
 }
 
 // 古いマーカーを地図から消去する関数
@@ -306,7 +345,7 @@ function loadFootprints(map, places, courseName) {
     marker.addListener("click", function () {
       const recordButtonText = isVisited
         ? "訪問済み（記録済）"
-        : "✅ 訪問済みとして記録する";
+        : "訪問済みとして記録する";
       const buttonDisabled = isVisited ? "disabled" : "";
 
       // 情報ウィンドウのHTMLコンテンツを生成
@@ -420,8 +459,6 @@ function searchLocal(category, placeName) {
   );
 }
 
-// ナビゲーションとログビュー
-
 // フッターのボタンのクリックイベントを設定する関数
 function setupNavigation() {
   // フッターのナビゲーションアイテムがクリックされたら
@@ -517,7 +554,7 @@ function renderLogView() {
   logContainer.append(logCardsHtml); // リストをビューに追加
 }
 
-// ログノートを入力・編集するためのポップアップを表示する関数
+// ログノートを入力・編集するためのポップアップを表示
 function openLogEditor(uniqueId, placeName) {
   let visitedList = JSON.parse(localStorage.getItem("visited_spots") || "{}");
   const currentLog = visitedList[uniqueId] ? visitedList[uniqueId].log : "";
@@ -542,7 +579,7 @@ function openLogEditor(uniqueId, placeName) {
 
 // エクスポートとデータリセット機能
 
-// エクスポートビューをレンダリングする関数
+// エクスポートビューをレンダリング
 function renderExportView() {
   const exportView = $("#export-view");
   exportView.empty();
@@ -572,7 +609,7 @@ function renderExportView() {
   exportView.append(exportHtml);
 }
 
-// ログデータをMarkdown形式で生成し、ダウンロードする関数
+// ログデータをMarkdown形式で生成し、ダウンロード
 function exportLogToMarkdown() {
   const visitedList = JSON.parse(localStorage.getItem("visited_spots") || "{}");
   const visitedKeys = Object.keys(visitedList);
@@ -604,7 +641,7 @@ function exportLogToMarkdown() {
     }\n\n`;
     markdownContent += `- **訪問日:** ${new Date(
       record.date
-    ).toLocaleDateString("ja-JP")}\n`;
+    ).toLocaleDateDateString("ja-JP")}\n`;
     markdownContent += `- **スポット情報:** ${place.info}\n`;
     markdownContent += `- **キーワード:** ${place.keywords}\n\n`;
     markdownContent += `### 考察・ログノート\n`;
@@ -628,13 +665,9 @@ function exportLogToMarkdown() {
   );
 }
 
-// ローカルストレージの訪問記録をすべて削除する関数
+// ローカルストレージの訪問記録をすべて削除
 function resetAllData() {
-  if (
-    confirm(
-      "【警告】すべての訪問記録とログノートを削除します。"
-    )
-  ) {
+  if (confirm("【警告】すべての訪問記録とログノートを削除します。")) {
     localStorage.removeItem("visited_spots");
 
     // 画面をリロードして状態をリセット
