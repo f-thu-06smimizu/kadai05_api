@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atora: 偉人の足跡をたどる</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+   <script async defer src="https://maps.googleapis.com/maps/api/js?callback=initMap"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <header class="app-header">
+            <div class="logo">Atora</div>
+            <i class="fas fa-ellipsis-v menu-icon"></i>
+        </header>
+
+        <div id="map-view" class="view active">
+            <div id="course-selector" class="app-header">
+                <select onchange="selectCourse(this.value)">
+                    <option value="岡本太郎">岡本太郎</option>
+                    <option value="柳田國男">柳田國男</option>
+                    <option value="菅江真澄">菅江真澄</option>
+                    <option value="南方熊楠">南方熊楠</option>
+                    <option value="松尾芭蕉">松尾芭蕉</option>
+                    <option value="中沢新一">中沢新一</option>
+                    <option value="松岡正剛">松岡正剛</option>
+                </select>
+            </div>
+
+            <div id="map"></div>
+            
+            <div id="info-card-container">
+                <div class="info-card">
+                    <h3 class="card-title">偉人の足跡をたどる旅</h3>
+                    <p class="card-subtitle">ピンをクリックして、偉人の足跡を辿ろう</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="log-view" class="view">
+            <div id="log-list-container">
+            </div>
+        </div>
+        
+        <div id="export-view" class="view">
+            </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-view="map-view">
+                <i class="fas fa-map-marker-alt"></i> 地図
+            </div>
+            <div class="nav-item" data-view="log-view">
+                <i class="fas fa-book-open"></i> 旅の記録
+            </div>
+            <div class="nav-item" data-view="export-view">
+                <i class="fas fa-download"></i> エクスポート
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

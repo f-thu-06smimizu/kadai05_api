@@ -1,0 +1,275 @@
+/* 基本設定とレイアウト */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    overflow: hidden; /* 全体スクロール禁止 */
+}
+
+#app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+/* ビューの切り替え (map-view, log-view, export-view) */
+.view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 60px); /* フッターの高さ分を除く */
+    overflow: hidden;
+    display: none;
+    z-index: 1;
+}
+
+.view.active {
+    display: block;
+}
+
+/* ヘッダーとナビゲーション */
+
+/* アプリケーションヘッダー (共通) */
+.app-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #3F51B5;
+}
+
+.menu-icon {
+    font-size: 1.5em;
+    color: #333;
+    cursor: pointer;
+}
+
+/* ボトムナビゲーション (フッター) */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #FFF;
+    border-top: 1px solid #EEE;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+    z-index: 20;
+}
+
+.nav-item {
+    text-align: center;
+    flex-grow: 1;
+    cursor: pointer;
+    padding: 5px 0;
+    font-size: 0.9em;
+    transition: color 0.2s;
+}
+
+.nav-item.active {
+    color: #3F51B5;
+    font-weight: bold;
+}
+
+.nav-item:hover {
+    color: #5C6BC0;
+}
+
+/* 地図ビュー固有のスタイル */
+
+/* 地図のスタイル */
+#map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 0;
+}
+
+/* コースセレクター（プルダウン） */
+#course-selector {
+    /* 絶対配置でヘッダー(50px)のすぐ下に配置 */
+    position: absolute;
+    top: 50px; /* アプリケーションヘッダー(50px)の下 */
+    left: 0;
+    width: 100%;
+    
+    padding: 5px 10px;
+    display: flex; /* 中央寄せのためにflexboxを使用 */
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.95);
+    z-index: 15; /* app-header(10)よりも高く設定して最前面に */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#course-selector select {
+    padding: 5px;
+    border: 1px solid #CCC;
+    border-radius: 4px;
+    font-size: 1em;
+    background-color: #FFF;
+    min-width: 200px;
+}
+
+/* 地図上の情報カード */
+#info-card-container {
+    position: absolute;
+    bottom: 70px; /* フッターの上 */
+    left: 0;
+    width: 100%;
+    padding: 0 15px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.info-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+    color: #3F51B5;
+}
+
+.card-subtitle {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0;
+}
+
+/* Google Maps InfoWindowのカスタムスタイル */
+.info-window {
+    max-width: 250px;
+    font-size: 14px;
+}
+
+.info-window h2 {
+    font-size: 1.2em;
+    margin: 5px 0 10px 0;
+    color: #3F51B5;
+}
+
+.info-window p {
+    margin: 0 0 5px 0;
+}
+
+/* Local Echoes（周辺情報） */
+.local-echoes-box h3 {
+    font-size: 1em;
+    color: #333; 
+    margin-bottom: 5px;
+}
+
+.local-echoes-box a {
+    color: #333;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.local-echoes-box a:hover {
+    text-decoration: underline;
+    color: #555;
+}
+
+
+/* 旅の記録ビュー固有のスタイル */
+
+#log-view {
+    background-color: #f4f4f4;
+}
+
+/* ログカードリストコンテナ */
+#log-list-container {
+    /* ヘッダー(50px)とフッター(60px)を引いた正確な高さを設定 */
+    height: calc(100vh - 50px - 60px - 40px); /* アプリヘッダーとナビゲーション、さらにセレクター(約40px)を引く */
+    padding-top: 20px; 
+    padding-bottom: 20px; 
+    padding-left: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
+    overflow-y: auto; /* スクロールを有効にする */
+    position: relative;
+    z-index: 5;
+}
+
+/* 個別のログカード */
+.log-card {
+    border: 1px solid #E0E0E0 !important;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08) !important;
+    background-color: white !important;
+}
+
+.log-card .log-question {
+    font-size: 0.95em;
+    line-height: 1.4;
+    color: #555;
+}
+
+.log-card .log-text {
+    font-size: 0.9em;
+    color: #333;
+}
+
+/* エクスポートビュー固有のスタイル */
+
+#export-view {
+    background-color: #f4f4f4;
+    padding-top: 60px; /* ヘッダーの高さ分 */
+    padding-left: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.export-ui {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+.export-ui button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-bottom: 10px;
+    transition: background-color 0.2s;
+}
+
+.export-ui button:hover {
+    background-color: #0056b3;
+}
